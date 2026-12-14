@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* Relative links need the trailing slash; DigitalOcean serves /page as well as /page/. */if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- DRAFT: remove noindex once counsel has reviewed and the placeholders are filled. -->
 <meta name="robots" content="noindex">
@@ -116,7 +117,7 @@
   <li><strong>Consent records</strong>: which version you agreed to, for which student, when, and how; and, for each parent with a sign-in, when they agreed to this policy for themselves (section 4).</li>
   <li><strong>Documents you sign</strong> on your family page: the wording you saw, the name you signed with, and when.</li>
   <li><strong>Sign-in details</strong>, if you have your own sign-in: your passkey's public half, which can't be used to sign in by itself, and when it was last used; and, if you ask for one, a sign-in code we email you, stored only in scrambled form (section 9).</li>
-  <li><strong>Push address</strong>, if you allow notifications in the Core16 Portal app or in your web browser: the address Apple gives the app on your device, or the one your browser's push service gives the page, so we can tell you about a session or a reply from your advisor. Those notifications never name a student.</li>
+  <li><strong>Push address</strong>, if you allow notifications in the CoreTeams app or in your web browser: the address Apple gives the app on your device, or the one your browser's push service gives the page, so we can tell you about a session or a reply from your advisor. Those notifications never name a student.</li>
 </ul>
 
 <h3>About the student</h3>
@@ -366,7 +367,7 @@ tell whose it is.
 <h3>How we tell you about a reply</h3>
 <ul>
   <li><strong>A student</strong> sees a number on the app's icon, if they've allowed notifications, and a note in the app and on their page. The number is all that's sent.</li>
-  <li><strong>A parent</strong> gets a notification in the Core16 Portal app, if they use it and allow notifications, and an email to the family's address. Neither contains the student's name, the question or the reply.</li>
+  <li><strong>A parent</strong> gets a notification in the CoreTeams app, if they use it and allow notifications, and an email to the family's address. Neither contains the student's name, the question or the reply.</li>
 </ul>
 
 <h3>Our staff</h3>
@@ -396,6 +397,21 @@ tell whose it is.
   <mark>[Only demo teams until counsel has reviewed this. Needs counsel: the
   team's staff are told Core16 can read their chat, but not that Anthropic does
   when we ask.]</mark>
+</p>
+<p>
+  <strong>A team's staff can have Claude read their weekly schedule from a
+  file</strong> (a PDF, Word or spreadsheet file they upload on the weekly
+  practices page), to fill in the page for them to check. The file goes to
+  Anthropic to be read, with the team's name, today's date and the names of
+  the team's kinds of event. It usually names no player, but it can if the
+  team's file does. We don't keep the file, and nothing is added to the
+  schedule until the staff member has checked it and pressed Add. We record
+  the file's name and who sent it. They can also paste the address of a public
+  web page with their schedule, such as their league's: we fetch the page, and
+  its words go to Anthropic the same way, with the name the team goes by there
+  if they give one, so their games can be listed for them to check before
+  anything is added. We record the page's address and who asked.
+  <mark>[New 12 Dec 2026, on for every team; needs counsel.]</mark>
 </p>
 <p>
   We tell staff not to type a student's name or details. That is our instruction
@@ -435,7 +451,7 @@ tell whose it is.
 <h2>9. Signing in on the web</h2>
 <p>
   Parents and students can use Core16 in a web browser, and parents in the
-  Core16 Portal app as well. <mark>[Not for real families until counsel has
+  CoreTeams app as well. <mark>[Not for real families until counsel has
   reviewed this section.]</mark>
 </p>
 <h3>Parents and guardians</h3>
@@ -455,7 +471,7 @@ tell whose it is.
 </ul>
 <h3>Cookies and browser storage</h3>
 <p>
-  These pages use one cookie to keep you signed in. The Core16 Portal app adds
+  These pages use one cookie to keep you signed in. The CoreTeams app adds
   one that holds its push address, and so does a browser where you've turned on
   notifications (a parent can; a student can't). Turning them on asks your
   browser's permission first, and signing out turns them off for that browser.
@@ -501,7 +517,7 @@ tell whose it is.
   <li>The chat isn't about a student, but staff will name players in it. Core16 staff can read every team channel, including messages that were edited or removed. A direct message is read only by the two people in it, though our server stores it like every other message.</li>
   <li>Alerts about the chat say only that there's a new message and in which channel, never the words or who wrote them.</li>
   <li>Core16 staff can ask Ask Core16 about a team's channels (section 7). It never reads direct messages.</li>
-  <li><mark>[Planned, not built: the Core16 Portal app keeping a channel's recent messages on the device, so it opens without a connection, wiped on sign-out.]</mark></li>
+  <li><mark>[Planned, not built: the CoreTeams app keeping a channel's recent messages on the device, so it opens without a connection, wiped on sign-out.]</mark></li>
 </ul>
 
 <h3>Files in the staff chat</h3>
@@ -582,8 +598,8 @@ tell whose it is.
     <tr><td>Daily</td><td>Runs video sessions, if a parent has consented (section 8)</td><td>Live video and sound as they pass through, not stored; each person's display name, a student's first name</td><td>Usually the United States</td></tr>
     <tr><td>Resend</td><td>Sends the emails Core16 sends automatically and the emails an advisor writes from the portal, and receives replies to those (section 6)</td><td>Email address and message, including a sign-in code and the first name of the person it's for. An automatic email doesn't name a student, except a team's daily summary to its head coach and manager (section 10); an advisor's message or a family's reply can</td><td><mark>[United States: confirm]</mark></td></tr>
     <tr><td>Stripe <mark>[when billing launches]</mark></td><td>Payments, invoices and sales tax</td><td>Parent's name, email and payment details</td><td><mark>[Canada / United States: confirm]</mark></td></tr>
-    <tr><td>Anthropic</td><td>Runs Ask Core16, if a parent has consented and the student has agreed, or for our staff asking about a student whose parent has consented, or about a team's staff chat (section 7)</td><td>What's typed, the province and today's date; a student's courses, marks and figures if a question is about them. Not their name, school or birth date. For a question about a team's chat, the messages it reads, which can name players.</td><td>United States</td></tr>
-    <tr><td>Apple</td><td>App distribution; delivering notifications to the Core16 Portal app and the number on the family app's icon; Sign in with Apple for students <mark>[not built yet]</mark></td><td>The device's push address and the notification, which never names a student; Apple ID sign-in identifier</td><td>United States</td></tr>
+    <tr><td>Anthropic</td><td>Runs Ask Core16, if a parent has consented and the student has agreed, or for our staff asking about a student whose parent has consented, or about a team's staff chat; and reads a schedule file or public web page a team's staff give it (section 7)</td><td>What's typed, the province and today's date; a student's courses, marks and figures if a question is about them. Not their name, school or birth date. For a question about a team's chat, the messages it reads, which can name players. For a schedule file or web page, its words, the team's name and its kinds of event.</td><td>United States</td></tr>
+    <tr><td>Apple</td><td>App distribution; delivering notifications to the CoreTeams app and the number on the family app's icon; Sign in with Apple for students <mark>[not built yet]</mark></td><td>The device's push address and the notification, which never names a student; Apple ID sign-in identifier</td><td>United States</td></tr>
     <tr><td>Your browser's push service (Google, Mozilla, Apple or Microsoft, depending on the browser)</td><td>Delivers notifications to a web browser where a parent or staff member has turned them on (section 9)</td><td>The browser's push address, and the notification in encrypted form it can't read</td><td><mark>[Usually the United States: confirm]</mark></td></tr>
     <tr><td><mark>[Mailbox provider, not chosen yet]</mark></td><td>Our mailboxes for emails with families</td><td>Email addresses and message content</td><td><mark>[confirm]</mark></td></tr>
   </tbody>
@@ -626,7 +642,7 @@ tell whose it is.
     <tr><td>Video and sound from a session</td><td>Never kept. Calls aren't recorded.</td></tr>
     <tr><td>Questions sent to an advisor, and the answers they got</td><td><mark>[Not set yet: needs counsel]</mark> Kept until the student's information is deleted.</td></tr>
     <tr><td>A student's phone's push address</td><td>No longer used once the phone is unlinked, and removed if Apple tells us the app is gone. Otherwise deleted with the student's information. <mark>[needs counsel]</mark></td></tr>
-    <tr><td>A Core16 Portal app device's push address</td><td>Removed when you sign out on that device, when your access is removed, or if Apple tells us the app is gone. If someone else signs in on the device, it becomes theirs. <mark>[needs counsel]</mark></td></tr>
+    <tr><td>A CoreTeams app device's push address</td><td>Removed when you sign out on that device, when your access is removed, or if Apple tells us the app is gone. If someone else signs in on the device, it becomes theirs. <mark>[needs counsel]</mark></td></tr>
     <tr><td>Email addresses on an account</td><td>Deleted with the account</td></tr>
     <tr><td>Emails with families</td><td><mark>[Not set yet: needs counsel]</mark></td></tr>
     <tr><td>Phone numbers typed in just to text a code</td><td>Not stored by us. Twilio's retention applies (section 5).</td></tr>
