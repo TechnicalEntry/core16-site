@@ -5,7 +5,7 @@
 <script>/* Relative links need the trailing slash; DigitalOcean serves /page as well as /page/. */if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Your Core16 link code</title>
+<title>Your CorePlayer link code</title>
 <link rel="icon" type="image/svg+xml" href="/assets/mark.svg">
 <link rel="apple-touch-icon" href="/assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -121,11 +121,11 @@
 </head>
 <body>
   <main>
-    <img class="mark" src="/assets/mark.svg" alt="Core16 logo" width="72" height="72">
+    <img class="mark" src="/assets/mark.svg" alt="CorePlayer logo" width="72" height="72">
     <div class="badge" id="badge">Your link code</div>
     <p class="code" id="code" aria-live="polite"></p>
     <p class="steps" id="steps"></p>
-    <p class="note">Codes are single use and expire after 7 days. If this one doesn't work, ask your Core16 advisor for a new one.</p>
+    <p class="note">Codes are single use and expire after 7 days. If this one doesn't work, ask whoever sent it for a new one.</p>
   </main>
   <footer>&copy; 2026 Core16</footer>
 
@@ -141,7 +141,7 @@
 
     if (code.length !== 6) {
       document.getElementById("badge").textContent = "Link code missing";
-      stepsEl.textContent = "This link doesn't contain a complete code. Check the message from your Core16 advisor, or ask them to send it again.";
+      stepsEl.textContent = "This link doesn't contain a complete code. Check the message it came in, or ask whoever sent it for a new one.";
       return;
     }
 
@@ -152,11 +152,11 @@
     codeEl.appendChild(dash);
     codeEl.appendChild(document.createTextNode(code.slice(3)));
 
-    stepsEl.appendChild(document.createTextNode("If the Core16 app is on this phone, tapping the link opens it with this code filled in. Otherwise, open the app, go to the "));
+    stepsEl.appendChild(document.createTextNode("If the CorePlayer app is on this phone, tapping the link opens it with this code filled in. Otherwise, open the app, tap the initials at the top of Overview, choose "));
     var tab = document.createElement("strong");
-    tab.textContent = "Advisor";
+    tab.textContent = "Core16 advisor";
     stepsEl.appendChild(tab);
-    stepsEl.appendChild(document.createTextNode(" tab, and enter it under “Link to your Core16 advisor”."));
+    stepsEl.appendChild(document.createTextNode(", and type the code there."));
   })();
 </script>
 </body>

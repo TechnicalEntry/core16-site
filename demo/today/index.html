@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>/* Relative links need the trailing slash; DigitalOcean serves /page as well as /page/. */if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Core16 demo · Player at school</title>
-<meta name="description" content="A clickable demo of Core16's Today page: what a player opens each morning at school, signed in with a code from their phone. Sample data for a fictional Grade 11 student in BC.">
+<title>CorePlayer demo · Player at school</title>
+<meta name="description" content="A clickable demo of CorePlayer's Today page: what a player opens each morning at school, signed in with a code from their phone. Sample data for a fictional Grade 11 student in BC.">
 <link rel="icon" type="image/svg+xml" href="../../assets/mark.svg">
 <script>
 /* The portal's theme switch: follows the device unless Light or Dark was chosen on this browser. */
@@ -51,7 +51,7 @@
 <header class="topbar"><div class="topbar-in">
   <div class="brand">
     <svg viewBox="0 0 608 608" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="16.0" y="16.0" width="112" height="112" rx="22" fill="none" stroke="#A6BED6" stroke-width="14"/><rect x="170.7" y="16.0" width="112" height="112" rx="22" fill="none" stroke="#A6BED6" stroke-width="14"/><rect x="325.3" y="16.0" width="112" height="112" rx="22" fill="none" stroke="#A6BED6" stroke-width="14"/><rect x="464.0" y="0.0" width="144" height="144" rx="30" fill="currentColor"/><rect x="16.0" y="170.7" width="112" height="112" rx="22" fill="none" stroke="#A6BED6" stroke-width="14"/><rect x="170.7" y="170.7" width="112" height="112" rx="22" fill="none" stroke="#A6BED6" stroke-width="14"/><rect x="309.3" y="154.7" width="144" height="144" rx="30" fill="currentColor"/><rect x="464.0" y="154.7" width="144" height="144" rx="30" fill="currentColor"/><rect x="16.0" y="325.3" width="112" height="112" rx="22" fill="none" stroke="#A6BED6" stroke-width="14"/><rect x="154.7" y="309.3" width="144" height="144" rx="30" fill="currentColor"/><rect x="309.3" y="309.3" width="144" height="144" rx="30" fill="currentColor"/><rect x="464.0" y="309.3" width="144" height="144" rx="30" fill="currentColor"/><rect x="0.0" y="464.0" width="144" height="144" rx="30" fill="currentColor"/><rect x="154.7" y="464.0" width="144" height="144" rx="30" fill="currentColor"/><rect x="309.3" y="464.0" width="144" height="144" rx="30" fill="currentColor"/><rect x="464.0" y="464.0" width="144" height="144" rx="30" fill="currentColor"/></svg>
-    <div>Core16 <span>today</span></div>
+    <div>CorePlayer <span>today</span></div>
   </div>
   <div class="me" data-tour="yours">
     <span id="me-name">Maya Chen</span>
@@ -66,7 +66,7 @@
 </div></header>
 
 <main class="wrap" id="main"></main>
-<footer class="wrap build-foot"><span class="build">Core16 demo · figures from NCAA's September 2026 BC outline</span></footer>
+<footer class="wrap build-foot"><span class="build">CorePlayer demo · figures from NCAA's September 2026 BC outline</span></footer>
 
 <dialog class="ask" id="ask" aria-labelledby="ask-title" aria-describedby="ask-detail">
   <h2 id="ask-title"></h2>
@@ -179,7 +179,7 @@
   function eventRow(e, showDay) {
     var when = showDay ? '<b>' + C.fmt(e.day, '%a') + '</b> ' + dayText(e.day) : e.at ? '<b>' + h(e.at) + '</b>' : '<b>' + {due: 'Due', hockey: 'Hockey', session: 'Call'}[e.kind] + '</b>';
     var what = '<b>' + h(e.title) + '</b>' + (e.detail ? '<em>' + h(e.detail) + '</em>' : '') +
-      (e.kind === 'session' ? '<em>Join from the Core16 app on your phone.</em>' : '') +
+      (e.kind === 'session' ? '<em>Join from the CorePlayer app on your phone.</em>' : '') +
       (e.waiting ? '<span class="chip warn">Not on your phone yet</span>' : '');
     var actions = '';
     if (e.kind === 'due' && !e.done) actions = '<span class="st-actions"><a href="#" data-form="assignment_mark" data-id="' + e.item.id + '">Add mark<span class="visually-hidden"> for ' + h(e.title) + '</span></a><a href="#" data-form="due_date" data-id="' + e.item.id + '">Edit<span class="visually-hidden"> ' + h(e.title) + '</span></a></span>';
@@ -191,11 +191,11 @@
   /* ---------- pages ---------- */
   var TABS = [['today', 'Today'], ['courses', 'Courses'], ['marks', 'Marks'], ['gpa', 'GPA'], ['hockey', 'Hockey'], ['sessions', 'Sessions']];
   function shell(inner) {
-    var tabs = '<nav class="st-tabs" aria-label="Your Core16">' + TABS.map(function (t) { return '<a href="#" data-tab="' + t[0] + '"' + (view === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>';
+    var tabs = '<nav class="st-tabs" aria-label="Your CorePlayer">' + TABS.map(function (t) { return '<a href="#" data-tab="' + t[0] + '"' + (view === t[0] ? ' aria-current="page"' : '') + '>' + t[1] + '</a>'; }).join('') + '</nav>';
     var n = waitingCount();
     return tabs + (notice ? '<p class="notice" role="status">' + h(notice) + '</p>' : '') +
       (n ? '<p class="st-waiting" role="status"><b>' + n + ' ' + (n === 1 ? 'change' : 'changes') + ' waiting for your phone.</b> Your GPA and core count update once the app has synced.</p>' : '') +
-      inner + '<p class="fineprint st-foot">Core16 tracks and flags. Only the NCAA Eligibility Center certifies.</p>';
+      inner + '<p class="fineprint st-foot">CorePlayer tracks and flags. Only the NCAA Eligibility Center certifies.</p>';
   }
 
 
@@ -313,7 +313,7 @@
     function when(b) { return '<span class="st-when"><b>' + C.fmt(b.date, '%a') + '</b> ' + dayText(b.date) + '<br>' + C.clock(b.start) + '</span>'; }
     var out = '<h1 class="st-head">Video sessions</h1><section class="panel" data-tour="sessions"><h2>Sessions left</h2><ul class="st-balances">' + Object.keys(left).map(function (k) { return '<li><b>' + left[k] + '</b>' + SPECIALTY[k] + '</li>'; }).join('') + '</ul></section>' +
       '<section class="panel"><h2>Booked</h2>' + (booked.length ? '<ul class="st-list">' + booked.map(function (b) {
-        return '<li class="st-item session">' + when(b) + '<span class="st-what"><b>' + SPECIALTY[b.mentor.specialty] + '</b><em>With ' + h(b.mentor.name) + ', ' + b.minutes + ' min</em><em>Join from the Core16 app on your phone.</em></span><span class="st-actions"><button type="button" class="linkbtn danger" data-cancel="' + b.id + '">Cancel</button></span></li>';
+        return '<li class="st-item session">' + when(b) + '<span class="st-what"><b>' + SPECIALTY[b.mentor.specialty] + '</b><em>With ' + h(b.mentor.name) + ', ' + b.minutes + ' min</em><em>Join from the CorePlayer app on your phone.</em></span><span class="st-actions"><button type="button" class="linkbtn danger" data-cancel="' + b.id + '">Cancel</button></span></li>';
       }).join('') + '</ul>' : '<p>Nothing booked.</p>') + '</section>' +
       '<section class="panel"><h2>Open times</h2>' + (open.length ? '<ul class="st-list">' + open.map(function (b) {
         var can = left[b.mentor.specialty] > 0;
@@ -453,7 +453,7 @@
     });
     main.querySelectorAll('[data-book]').forEach(function (b) { b.addEventListener('click', function () {
       var slot = data.bookings.filter(function (s) { return s.id === b.getAttribute('data-book'); })[0];
-      slot.booked = true; notice = 'Booked ' + SPECIALTY[slot.mentor.specialty] + ' with ' + slot.mentor.name + ' for ' + C.fmt(slot.date, '%a %-d %b') + ' at ' + C.clock(slot.start) + '. Join from the Core16 app on your phone.'; render();
+      slot.booked = true; notice = 'Booked ' + SPECIALTY[slot.mentor.specialty] + ' with ' + slot.mentor.name + ' for ' + C.fmt(slot.date, '%a %-d %b') + ' at ' + C.clock(slot.start) + '. Join from the CorePlayer app on your phone.'; render();
     }); });
     main.querySelectorAll('[data-cancel]').forEach(function (b) { b.addEventListener('click', function () {
       var slot = data.bookings.filter(function (s) { return s.id === b.getAttribute('data-cancel'); })[0];
@@ -472,7 +472,7 @@
     now: function () { return form ? 'form' : view; },
     open: function (v) { form = null; view = v; render(); },
     steps: [
-      {key: 'welcome', view: 'today', title: 'Welcome to Core16', message: 'This is what a player opens at school: the same record as the app on their phone. You’re seeing it as Maya Chen, who is made up. Everything here is sample data, and nothing you enter is saved. Here’s a quick look at each tab.'},
+      {key: 'welcome', view: 'today', title: 'Welcome to CorePlayer', message: 'This is what a player opens at school: the same record as the app on their phone. You’re seeing it as Maya Chen, who is made up. Everything here is sample data, and nothing you enter is saved. Here’s a quick look at each tab.'},
       {key: 'standing', view: 'today', title: 'Where you stand', message: 'The ring counts core courses toward 16, with this year’s in amber. Beside it is your core GPA against the minimum. Click either one for more.'},
       {key: 'week', view: 'today', title: 'Your week', message: 'The next seven days, with a dot for each thing on a day. What’s overdue, today’s work and tomorrow’s are listed under it, with a link to add a mark or change a time.'},
       {key: 'courses', view: 'courses', title: 'Your 16 core courses', message: 'Your courses by grade, and whether each counts. You can add one from NCAA’s list for British Columbia further down this page. A course NCAA doesn’t list, or a change to one you have, is done in the app.'},
@@ -480,7 +480,7 @@
       {key: 'gpa', view: 'gpa', title: 'Your core GPA', message: 'NCAA turns each mark into points, and your province sets the cut-offs. In British Columbia, 86% and up is a 4. When a course is a few points from the next band, this page says what reaching it would do to your GPA.'},
       {key: 'hockey', view: 'hockey', title: 'Hockey', message: 'Add practices and games, and see your hours add up week by week. Your Core16 advisor sees them too. NCAA has no rule about it.'},
       {key: 'sessions', view: 'sessions', title: 'Video sessions', message: 'See how many sessions you have left, and book or cancel a time. Joining the call happens in the app on your phone.'},
-      {key: 'yours', view: 'today', title: 'Your phone keeps the record', message: 'On the real page, a change you make here waits for your phone, and your GPA and core count update once the app has synced. Show me around, up here, runs this again, and Start over puts the sample record back. Core16 tracks and flags. Only the NCAA Eligibility Center certifies.'}
+      {key: 'yours', view: 'today', title: 'Your phone keeps the record', message: 'On the real page, a change you make here waits for your phone, and your GPA and core count update once the app has synced. Show me around, up here, runs this again, and Start over puts the sample record back. CorePlayer tracks and flags. Only the NCAA Eligibility Center certifies.'}
     ]
   });
 })();

@@ -12,7 +12,7 @@ window.C16Tour = function (opts) {
 
   var GAP = 16, OUTSET = 6, current = 0, steps = opts.steps;
   dialog.className = 'tour';
-  dialog.setAttribute('aria-label', 'Core16 walkthrough');
+  dialog.setAttribute('aria-label', 'Walkthrough');
   dialog.innerHTML =
     '<svg class="tour-dim" aria-hidden="true" focusable="false"><mask id="tour-mask"><rect width="100%" height="100%" fill="white"/><rect data-tour-hole fill="black"/></mask>' +
     '<rect class="shade" width="100%" height="100%" mask="url(#tour-mask)"/><rect class="ring" data-tour-ring/></svg>' +
