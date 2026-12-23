@@ -5,7 +5,7 @@
 <script>/* Relative links need the trailing slash; DigitalOcean serves /page as well as /page/. */if(!location.pathname.endsWith("/"))location.replace(location.pathname+"/"+location.search+location.hash)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Core16 demo build</title>
+<title>CorePlayer demo build</title>
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,16 +183,17 @@
 <body>
   <main>
     <img class="icon" src="icon.png" alt="" width="128" height="128">
-    <h1>Core16 demo build</h1>
+    <h1>CorePlayer demo build</h1>
     <p class="lede">Runs the iPhone app on a simulated iPhone on your Mac, for showing clients.</p>
     <p class="build" id="build">&nbsp;</p>
-    <a class="download" href="Core16-Update.pkg" download>Download the updater</a>
+    <a class="download" href="CorePlayer-Update.pkg" download>Download the updater</a>
     <p class="requires">Apple Silicon Mac &middot; Xcode installed</p>
     <ol>
-      <li>Open the downloaded file and click through the installer. It puts <strong>Core16 Update</strong> in your Applications folder and in the Dock.</li>
+      <li>Open the downloaded file and click through the installer. It puts <strong>CorePlayer Update</strong> in your Applications folder and in the Dock.</li>
       <li>Click it in the Dock. It downloads the latest build, starts a simulated iPhone, and opens the app. Give it a minute the first time.</li>
       <li>Before your next demo, <strong>click it again</strong>. If there's a newer build it fetches it; if not it just opens the app.</li>
     </ol>
+    <p class="requires">Have <strong>Core16 Update</strong> already? It's now called CorePlayer Update. Install this one over it, once.</p>
     <p class="requires">You only install once — after that it's the Dock icon every time.</p>
 
     <div class="aside">
@@ -211,7 +212,7 @@ chmod +x ~/core16-update
       and download an iOS simulator runtime.</p>
     </div>
   </main>
-  <footer>&copy; 2026 Core16</footer>
+  <footer>&copy; 2026 CoreTeams</footer>
 
   <script>
     // The page is static; the build number lives in latest.json, which the

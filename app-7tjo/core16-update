@@ -1,14 +1,16 @@
 #!/bin/bash
 set -euo pipefail
 
-# Fetches the latest Core16 simulator build from core16.ca and installs it on
+# Fetches the latest CorePlayer simulator build from core16.ca and installs it on
 # a simulated iPhone, then launches it. Written for whoever is demoing the
 # app, not for whoever builds it — it assumes nothing but Xcode, and explains
 # itself as it goes.
 #
 # This is the source of truth. `scripts/share-sim-build.sh` publishes it to
-# the unlisted page below, both as a plain file and inside Core16-Update.zip
-# as a double-clickable "Core16 Update.command".
+# the unlisted page below, both as a plain file and inside CorePlayer-Update.pkg,
+# which installs "CorePlayer Update.app" (Core16 Update until 22 Dec 2026; the
+# identifiers, this file's name and the zip's Core16.app didn't change, since
+# copies already installed look for them).
 #
 # Safe to run any time: it re-downloads only when the published build number
 # differs from the one already installed, and installing over an existing
@@ -26,7 +28,7 @@ say()  { printf '%s\n' "$*"; }
 fail() { printf '\n%s\n\n' "$*" >&2; exit 1; }
 
 say ""
-say "Core16 — fetching the latest demo build"
+say "CorePlayer — fetching the latest demo build"
 say ""
 
 # --- Xcode ----------------------------------------------------------------
@@ -126,12 +128,12 @@ for gui in "Device Hub" "Simulator"; do
   if open -Ra "$gui" 2>/dev/null; then open -a "$gui"; break; fi
 done
 
-say "Installing Core16..."
+say "Installing CorePlayer..."
 xcrun simctl terminate "$UDID" "$BUNDLE_ID" >/dev/null 2>&1 || true
 xcrun simctl install "$UDID" "$APP_DEST"
 xcrun simctl launch "$UDID" "$BUNDLE_ID" >/dev/null
 
 say ""
-say "Done — Core16 version $VERSION (build $BUILD) is running on the simulated iPhone."
+say "Done — CorePlayer version $VERSION (build $BUILD) is running on the simulated iPhone."
 say "Reset the demo data any time from the app's Profile tab."
 say ""
